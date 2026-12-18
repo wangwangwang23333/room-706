@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+ <defs><pattern id="blocks" width="49" height="55" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
+ <rect width="49" height="55" fill="#f8faf9"/><rect x="2" y="2" width="45" height="30" rx="2" fill="#e6ebed"/><rect x="2" y="36" width="29" height="15" rx="3" fill="#e4e9eb"/><rect x="34" y="36" width="13" height="15" fill="#dae7dd"/></pattern></defs>
+ <rect width="360" height="200" fill="url(#blocks)"/>
+ <path d="M-10 0Q170 27 154 90T295 221" stroke="#acd3eb" stroke-width="35" fill="none"/>
+ <g stroke="white" fill="none" stroke-width="9"><path d="M-10 171L370 44M240-12L317 220M39 13Q100 134 400 138"/></g>
+ <path d="M42 154L277 75l-11-27" fill="none" stroke="#21a675" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M42 154l83-28" fill="none" stroke="#db5341" stroke-width="7"/><path d="M125 126l42-14" fill="none" stroke="#e5a651" stroke-width="7"/>
+ <g fill="#647988" font-size="10" font-family="sans-serif"><text x="47" y="48">环城路</text><text x="206" y="151">内环高架</text><text x="247" y="28">七号路</text></g>
+ <circle cx="266" cy="48" r="8" stroke="white" fill="#da583e" stroke-width="2"/>
+ <g transform="translate(42 154) rotate(-19)"><rect x="-15" y="-8" width="30" height="16" fill="#456488" rx="6" stroke="white" stroke-width="2"/><path d="M-5-5h12v10H-5Z" fill="#142c3c"/></g>
+</svg>
