@@ -1,0 +1,108 @@
+.r7 {
+  --r7-leaf:var(--accent,#087d71);
+  --r7-cream:#fff;
+  --r7-edge:var(--line,#e1e7ea);
+  position:relative;
+  height:100%; width:100%; min-height:0; min-width:0; overflow:hidden;
+  color:var(--ink,#192c33);
+  background:var(--r7-cream);
+  font-size:14px;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none; user-select:none;
+}
+.r7 [hidden] { display:none!important }
+.r7 button { display:inline-flex; align-items:center; justify-content:center; padding:0; border:0; color:inherit; font:inherit; background:none; cursor:pointer; touch-action:manipulation }
+.r7 button:disabled { opacity:.3; cursor:default }
+.r7 button:focus-visible { outline:2px solid #e1a14a; outline-offset:-2px }
+.r7 .r7-icon { width:38px; height:38px; flex-shrink:0; border-radius:50% }
+.r7 .r7-icon:active { background:#69877b22 }
+.r7-scroll { height:100%; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; padding:0 0 12px; scrollbar-width:none }
+.r7-scroll::-webkit-scrollbar { display:none }
+.r7-top,.r7-controls,.r7-scale,.r7-indicator,.r7-viewbar,.r7-actions,.r7-scrub { display:flex; align-items:center; justify-content:space-between }
+.r7-top { position:sticky; top:0; z-index:2; min-height:70px; padding:11px 14px; background:var(--r7-cream) }
+.r7-title b { display:block; font-size:17px; font-weight:700; letter-spacing:.01em; line-height:1.3 }
+.r7-title span,.r7-count { display:block; font-size:12px; color:var(--muted,#69777f); margin-top:3px }
+.r7-count { text-align:center; padding:9px 0 }
+.r7 .r7-more { width:38px; height:38px; border-radius:50%; color:var(--r7-leaf); background:#eff5f3 }
+.r7 .r7-more[aria-expanded=true] { color:white; background:var(--r7-leaf) }
+.r7-options { position:absolute; top:60px; right:12px; z-index:4; width:207px; background:#fffffff7; color:var(--ink,#192c33); box-shadow:0 14px 45px #1022313d,0 3px 9px #10223121; border-radius:17px; overflow:hidden; border:1px solid #0001; backdrop-filter:blur(14px); padding-top:12px }
+.r7-options small { color:var(--muted,#69777f); display:block; font-size:12px }
+.r7-options>small { padding:0 16px 5px }
+.r7-options .r7-sort { display:flex; justify-content:flex-start; gap:10px; width:100%; padding:10px 14px; min-height:43px; font-size:15px }
+.r7-sort[aria-pressed=false] svg { visibility:hidden }
+.r7-sort svg { color:var(--r7-leaf) }
+.r7-options .r7-sort:active { background:#51817612 }
+.r7-scale { border-top:1px solid var(--r7-edge); padding:10px 13px 11px 16px; gap:7px }
+.r7-scale>span { margin-right:auto; font-weight:550 }
+.r7-scale small { font-weight:400; margin-top:2px }
+.r7 .r7-scale .r7-icon { color:var(--r7-leaf); background:#e7f1ee; height:40px; width:40px }
+.r7 input[type=range] { flex:1; min-width:0; margin:0; accent-color:#26766a; height:32px; cursor:pointer }
+.r7-album { margin:0 2px; display:grid; grid-template-columns:repeat(var(--r7-cols),minmax(0,1fr)); gap:2px; touch-action:none; -webkit-touch-callout:none }
+.r7 .r7-tile { display:block; position:relative; width:100%; min-width:0; padding:0; aspect-ratio:1; overflow:hidden; border-radius:1px; background:#b9a787; touch-action:none }
+.r7-art { display:block; width:100%; height:100%; pointer-events:none }
+.r7-tile::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(140deg,#ffd39224 0%,transparent 58%,#30152d23 100%); box-shadow:inset 0 0 0 .7px #311e201f }
+.r7-controls { padding:7px 12px 9px; gap:5px; border-bottom:1px solid var(--r7-edge); color:var(--r7-leaf) }
+.r7 .r7-play { height:38px; width:38px; border-radius:50%; color:#fff; background:var(--r7-leaf) }
+.r7-indicator { justify-content:flex-start; gap:6px; margin-right:auto; font-size:13px; font-weight:600; color:var(--r7-leaf) }
+.r7:not(.r7-paused) .r7-indicator > svg { animation:r7-breathe 2s ease-in-out infinite }
+.r7-note { padding:15px 16px 6px; line-height:1.6 }
+.r7-note b { font-weight:650; font-size:14px }
+.r7-note p { margin:5px 0 7px; font-size:14px; color:#56666c }
+.r7-view { position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#16211f; color:var(--r7-cream); padding:3px 10px; overflow:auto }
+.r7-viewbar,.r7-actions { width:100%; flex-shrink:0; min-height:44px; padding:2px 3px }
+.r7-viewbar [aria-pressed=true] { background:#ffffff18 }
+.r7-details { width:100%; flex-shrink:0; background:#ffffff11; color:#b8cbc4; padding:11px 12px; border-radius:14px; font-size:12px; line-height:1.7; font-variant-numeric:tabular-nums }
+.r7-details b { color:#effff5; font-weight:600; font-size:14px }
+.r7-details>div { display:flex; align-items:center; justify-content:space-between; gap:4px }
+.r7-details>div+div { margin-top:6px; padding-top:6px; border-top:1px solid #ffffff18 }
+.r7-view.r7-showinfo .r7-frame { max-height:calc(100% - 255px) }
+.r7-viewbar b { font-variant-numeric:tabular-nums; font-weight:500 }
+.r7-actions { margin-top:7px }
+.r7 .r7-preview { min-height:38px; padding:0 17px; gap:7px; font-size:13px; background:#ffffff20; border-radius:20px }
+.r7-frame { width:100%; min-height:90px; aspect-ratio:1; max-height:calc(100% - 178px); display:flex; justify-content:center; touch-action:none }
+.r7-frame .r7-tile { width:auto; height:100%; max-width:100%; border-radius:6px }
+.r7-scrub { flex-shrink:0; width:100%; font-size:12px; gap:11px; padding:0 12px; color:#c1cec9 }
+.r7-scrub input[type=range] { accent-color:#fac56f }
+.r7-caption { text-align:center; font-size:12px; line-height:1.5; margin:6px 0 12px; color:#c1cec9; padding:0 8px }
+
+/* Only the actor in the receiving print moves. The light and blind stay put
+   between gestures. Mirrored SVG groups reuse the same two-handed drawing. */
+.r7-reach,.r7-shade,.r7-seats,.r7-flash { opacity:0 }
+.r7-reach { transform:translate(-5px,15px) rotate(16deg); transform-origin:20px 44px }
+.r7-eyes,.r7-head,.r7-rest,.r7-reach,.r7-lens { transition:transform .27s ease,opacity .18s ease }
+.r7-head { transform-origin:0 13px }
+.r7-eyes { transform:translateY(1px) }
+.r7-now .r7-head { transform:translate(5px,-1px) rotate(11deg) }
+.r7-now .r7-eyes { transform:translate(4px,0) }
+.r7-now .r7-rest { opacity:0; transform:translate(0,7px) }
+.r7-now .r7-reach { opacity:1; transform:translateY(0) rotate(0) }
+.r7-now[data-print="2"] .r7-reach,.r7-now[data-print="9"] .r7-reach { animation:r7-wave .65s .22s ease-in-out }
+.r7-now[data-print="3"] .r7-head,.r7-now[data-print="10"] .r7-head { transform:translate(3px,9px) rotate(18deg) }
+.r7-now[data-print="3"] .r7-eyes,.r7-now[data-print="10"] .r7-eyes { transform:translate(1px,5px) }
+.r7-now[data-print="3"] .r7-reach { transform:translateY(5px) }
+.r7-now[data-print="16"] .r7-head { transform:translate(3px,-4px) rotate(-16deg) }
+.r7-now[data-print="16"] .r7-eyes,.r7-now[data-print="8"] .r7-eyes { transform:translate(2px,-4px) }
+.r7-now[data-print="16"] .r7-reach { animation:r7-tug .9s ease }
+.r7-now[data-print="8"] .r7-head { transform:translate(4px,-3px) rotate(-11deg) }
+.r7-lens { transform-origin:1px 36px }
+.r7-now .r7-lens { transform:translate(11px,-45px) rotate(-26deg) }
+.r7-now .r7-flash,.r7-shot .r7-flash { animation:r7-expose .38s .41s both }
+.r7-bulb,.r7-reflect,.r7-shade,.r7-seats { transition:opacity .25s }
+.r7-cloth { transition:transform .3s }
+.r7-dark .r7-bulb,.r7-dark .r7-reflect { opacity:0; transition-delay:.4s }
+.r7-dark .r7-shade { opacity:1; transition-delay:.4s }
+.r7-lift .r7-cloth { transform:translateY(-72px); transition:transform .48s .22s ease-in-out }
+.r7-reveal .r7-seats { opacity:1; transition-delay:.39s }
+.r7-reveal .r7-shade { opacity:.17; transition-delay:.39s }
+.r7-frame .r7-seats,.r7-frame .r7-reflect,.r7-frame .r7-shade { transition-delay:0s }
+.r7-frame .r7-shot .r7-flash { animation-delay:0s }
+@keyframes r7-wave { 30% { transform:rotate(-13deg) } 70% { transform:rotate(8deg) } }
+@keyframes r7-tug { 0%,100% { transform:translateY(0) } 55% { transform:translateY(19px) } }
+@keyframes r7-expose { 0%,100% { opacity:0 } 22% { opacity:1 } 60% { opacity:.65 } }
+@keyframes r7-breathe { 50% { opacity:.45 } }
+@media (prefers-reduced-motion:reduce) {
+  .r7 .r7-art * { animation:none!important; transition:none!important }
+  .r7:not(.r7-paused) .r7-indicator > svg { animation:none }
+  .r7-now .r7-flash,.r7-shot .r7-flash { opacity:.33 }
+  .r7-reveal .r7-flash { opacity:0 }
+}

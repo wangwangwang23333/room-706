@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 960" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1">
+  <stop stop-color="#101b42"/><stop offset=".31" stop-color="#485d9e"/><stop offset=".48" stop-color="#bf8ca6"/><stop offset=".56" stop-color="#ffb380"/><stop offset=".75" stop-color="#485076"/><stop offset="1" stop-color="#10162e"/>
+ </linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffd49e" stop-opacity=".73"/><stop offset="1" stop-color="#ffc398" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sea" x2=".08" y2="1"><stop stop-color="#6d6591"/><stop offset=".45" stop-color="#373d67"/><stop offset="1" stop-color="#101d41"/></linearGradient>
+ <linearGradient id="rock" x2=".12" y2="1"><stop stop-color="#242956"/><stop offset="1" stop-color="#0a1028"/></linearGradient>
+ <filter id="grain"><feTurbulence baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H460V960H0z"/>
+<ellipse fill="url(#glow)" cx="342" cy="495" rx="301" ry="180"/>
+<g fill="#fff" opacity=".8">
+ <circle r="1.2" cx="94" cy="108"/><circle r=".9" cx="99" cy="228"/><circle r="1.3" cx="385" cy="257"/><circle r="1" cx="303" cy="76"/><circle r="1.1" cx="200" cy="169"/><circle r="1.3" cx="39" cy="290"/><circle r=".8" cx="60" cy="83"/><circle r="1" cx="324" cy="212"/>
+</g>
+<circle fill="#fff1c7" cx="342" cy="473" r="27"/>
+<path fill="#ffd8c3" opacity=".32" d="M0 409L244 429 0 417zm237 53 223-8v6zm68 18 155-5v2zm-305-19 205 9-205-4z"/>
+<path fill="#746490" d="M0 435L47 441 60 449 102 457 142 476 167 477 191 486 207 483 230 496 245 493 262 502 328 512 355 506 379 501 409 484 432 483 460 468V575H0Z"/>
+<path fill="#504d7f" d="M0 452L70 473 130 481 181 503 204 505 244 517 294 528 361 516 410 504 460 495V587H0Z"/>
+<path fill="url(#sea)" d="M0 523H460V960H0Z"/>
+<g stroke="#ffb9a3" opacity=".72"><path d="M316 524h59m-45 3h31m-54 5h42m-18 3h40m-65 6h23m5 1h17m-32 7h35m-18 8h40m-77 3h39m-22 9h48m-35 11h20m-42 8h36m2 6h40m-40 10h14m-37 6h42"/></g>
+<path fill="#373960" d="M0 473Q70 478 120 517L174 530 211 544 275 552 289 561H0Z"/>
+<path fill="url(#rock)" d="M460 534L415 567 388 572 357 602 301 618 280 640 225 651 219 661 188 671 167 692 115 703 90 723 34 735 0 745V960H460Z"/>
+<path fill="#111931" d="M0 592L59 628 90 633 135 692 198 725 259 801 336 826 460 904V960H0Z"/>
+<path fill="#0a122a" d="M460 722L390 764 362 764 329 785 308 806 257 819 227 840 142 855 68 889 0 890V960H460Z"/>
+<path filter="url(#grain)" opacity=".068" d="M0 0H460V960H0Z"/>
+</svg>

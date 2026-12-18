@@ -1,0 +1,26 @@
+import {mountCast} from './apps/cast.js';
+import registerBrowser from './apps/browser.js';
+import {mountBanners} from './core/banners.js';
+import {mountCab} from './apps/cab.js';
+import registerCompare from './apps/compare.js';
+import registerPhotos from './apps/photos.js';
+import registerDirectory from './apps/directory.js';
+import {unlock} from './core/sound.js';
+import {createPhone} from './core/shell.js';
+import registerDesktop from './apps/phone.js';
+import registerInquiry from './apps/inquiry.js';
+import registerMessages from './apps/messages.js';
+import registerCodeZ from './apps/codez.js';
+import registerMonitor from './apps/monitor.js';
+import registerVenue from './apps/venue.js';
+import registerQr from './puzzles/qr/qr.js';
+import registerRelay from './puzzles/relay/relay.js';
+import registerSheet from './puzzles/sheet/sheet.js';
+
+const phone=createPhone();
+for (const register of [registerBrowser, registerPhotos, registerDirectory, registerDesktop, registerInquiry, registerMessages, registerCodeZ, registerMonitor, registerVenue, registerCompare, registerQr, registerRelay, registerSheet]) register(phone);
+window.addEventListener('click',unlock,{once:true,capture:true});
+phone.start();
+mountCast(phone,document.getElementById('phone'));
+mountBanners(phone,document.getElementById('phone'));
+mountCab(document.getElementById('phone'),()=>phone.trip);

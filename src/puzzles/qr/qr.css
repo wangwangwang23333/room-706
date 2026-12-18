@@ -1,0 +1,52 @@
+.q7{--q7-bg:#fff;--q7-fg:#1b1c1e;--q7-line:#ededef;--q7-weak:#6a6c70;--q7-tint:#1573de;min-height:340px;height:100%;width:100%;position:relative;display:flex;flex-direction:column;background:var(--q7-bg);color:var(--q7-fg);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;container-type:size;overflow:hidden}
+.q7-editing{--q7-bg:#121315;--q7-fg:#f1f2f4;--q7-line:#292a2f;--q7-weak:#bbbfc4;--q7-tint:#ffd15b}
+.q7 button{cursor:pointer;touch-action:manipulation}
+.q7 button:disabled{cursor:default;opacity:.33}
+.q7 button:focus-visible,.q7-paper:focus-visible{outline:2px solid var(--q7-tint);outline-offset:-2px}
+.q7-date{display:flex;justify-content:center;align-items:center;gap:7px;padding:14px 0 6px;font-size:13px;line-height:1.25}
+.q7-date b{font-weight:600}
+.q7-date span{font-variant-numeric:tabular-nums;color:var(--q7-weak)}
+.q7-board{container-type:size;flex:1 1 0;min-width:0;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden;background:var(--q7-bg)}
+.q7-empty{height:100%;display:grid;place-content:center;text-align:center;gap:16px;color:var(--muted)}
+.q7-paper{touch-action:none;outline:none;display:block;width:min(100cqw,100cqh);height:min(100cqw,100cqh);cursor:grab}
+.q7-paper:active{cursor:grabbing}
+.q7-film{display:flex;align-items:center;justify-content:center;flex:none;gap:9px;padding:12px 0 15px}
+.q7 .q7-thumb{width:39px;height:39px;position:relative;overflow:hidden;border-radius:4px;display:grid;place-items:center;background:#dcdcdc;opacity:.72}
+.q7 .q7-thumb[aria-pressed=true]{width:43px;height:43px;opacity:1;box-shadow:0 0 0 2px var(--q7-bg),0 0 0 3.5px var(--q7-tint)}
+.q7-thumb svg{display:block;width:100%;height:100%}
+.q7-actions,.q7-view-scale,.q7-bar{display:flex;align-items:center;flex:none;justify-content:center}
+.q7 .q7-tool,.q7 .q7-zoom{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;white-space:nowrap;font-size:14px;font-weight:450;line-height:1.2;color:inherit;border-radius:10px;padding:0 6px}
+.q7-actions{border-top:1px solid var(--q7-line);padding:8px 4px 10px;justify-content:space-around}
+.q7-actions .q7-tool{flex:1;flex-direction:column;min-height:48px;gap:6px;font-size:11px}
+.q7 .q7-only{min-width:40px;padding:0}
+.q7 .q7-only span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.q7 .q7-view-scale{gap:4px;padding-top:2px}
+.q7-view-scale .q7-tool,.q7 .q7-zoom{min-height:34px;border-radius:17px;background:#242629}
+.q7 .q7-zoom{font-size:12px;font-variant-numeric:tabular-nums;width:60px}
+.q7-view-scale .q7-tool svg{width:16px;height:16px}
+.q7 .q7-tool:enabled:active{background:var(--q7-line)}
+.q7 .q7-tint{color:var(--q7-tint);font-weight:600}
+.q7 .q7-liked svg{fill:#f14f63;color:#f14f63}
+.q7 .q7-bar{padding:4px 10px;justify-content:space-between}
+.q7-bar .q7-tool:last-child{margin-left:auto}
+.q7-bar .q7-tool{font-size:15px}
+.q7 .q7-primary,.q7 .q7-cut .q7-primary{background:var(--q7-tint);color:var(--q7-bg);font-size:15px;font-weight:600;flex-direction:row;border-radius:13px}
+.q7-cut{padding:14px;border:0}
+.q7-cut .q7-tool{max-width:160px}
+.q7 .q7-menu{position:absolute;inset:0;z-index:4;background:#070a1147;display:flex;align-items:flex-end;padding:12px}
+.q7 .q7-menu[hidden]{display:none}
+.q7 .q7-tray{display:flex;flex-direction:column;gap:3px;width:100%;background:var(--q7-bg);border-radius:20px;text-align:center;padding:12px;box-shadow:0 9px 34px #11161f23}
+.q7-tray b{font-size:17px;margin:9px 0 1px}
+.q7 .q7-tray .q7-tool{min-height:46px;font-size:15px;gap:10px}
+.q7 .q7-tray .q7-tool:not(:last-child,:first-child){border-top:1px solid var(--q7-line)}
+.q7 .q7-tray .q7-tool:last-child{font-weight:600;color:var(--q7-tint);border-top:1px solid var(--q7-line);border-radius:0;margin-top:4px}
+.q7-url,.q7-info{font-size:13px;color:var(--q7-weak);margin-bottom:10px;overflow-wrap:anywhere}
+@container (max-height:550px){
+  .q7-film{padding:7px 0 9px}
+  .q7 .q7-thumb{height:34px;width:34px}
+  .q7 .q7-thumb[aria-pressed=true]{width:36px;height:36px}
+  .q7 .q7-bar{padding:0 8px}
+  .q7-actions{padding:4px}
+  .q7-date{padding:9px 0}
+  .q7 .q7-tray .q7-tool{min-height:40px}
+}

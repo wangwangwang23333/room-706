@@ -1,0 +1,19 @@
+#phone[data-page="intro"] :is(#status,#home){display:none}
+.intro{min-height:100%;isolation:isolate;position:relative;display:flex;flex-direction:column;padding:calc(31px + env(safe-area-inset-top)) 7.5% calc(29px + env(safe-area-inset-bottom));background:linear-gradient(#07132238,transparent 34%,#06132024 50%,#07121ce6 72%,#06101b 100%);cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.intro header{display:flex;justify-content:space-between;align-items:flex-start;flex:1;padding-bottom:120px}
+.chapter{font-size:12px;letter-spacing:.11em;color:#d9e2e9;font-weight:500}
+.chapter time{display:block;font-size:34px;line-height:1.4;font-weight:450;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#phone .intro #wake{color:#d5dfe6;font-size:13px;display:flex;gap:1px;align-items:center;padding:0 10px 0 20px;min-height:44px;margin:-12px -12px 0 0}
+.narration{min-height:144px;text-shadow:0 1px 5px #041225}
+.voice p:first-child{font:500 clamp(17px,4.9vw,21px)/1.6 'Songti SC','STSong','Noto Serif CJK SC',serif;color:#fffaf0;text-wrap:pretty}
+.voice p+p{font-size:clamp(15px,3.9vw,17px);line-height:1.9;color:#d7e1e9;letter-spacing:.025em;margin-top:15px;text-wrap:pretty}
+.intro footer{min-height:46px;margin-top:16px;display:flex;align-items:center}
+.intro-next{min-height:44px;font-size:13px;letter-spacing:.12em;display:flex;align-items:center;gap:5px;color:#9aaab9}
+.intro-next{color:#f7f0df}
+@media(max-height:685px){.intro{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(15px + env(safe-area-inset-bottom));background:linear-gradient(transparent 32%,#06101b40 45%,#06101bef 72%)}.narration{min-height:128px}.voice p+p{font-size:15px;margin-top:8px;line-height:1.65}.intro footer{margin-top:6px}}
+@media (prefers-reduced-motion:no-preference){
+  .voice p{animation:emerge .65s both ease-out}
+  .voice p+p{animation-delay:1.28s;animation-duration:.86s}
+  .intro #light-phone{animation:emerge .7s 1.75s both}
+  @keyframes emerge{from{opacity:0}to{opacity:1}}
+}

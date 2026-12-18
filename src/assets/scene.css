@@ -1,0 +1,19 @@
+/* The player owns both flashes. No CSS clock runs while paused or scrubbing. */
+.footage.room > svg { filter:none }
+.footage.room.warm > svg { filter:brightness(1.16) saturate(1.05) sepia(.13) }
+.footage.room.flash > svg,.footage.viewer.flash > svg { filter:brightness(1.13) }
+.footage.room .scene-lit-bulb,
+.passing-light,
+.footage:not(.lit) .neon-glow,
+.footage:not(.flash) .scene-shutter { visibility:hidden }
+.footage.room.warm .scene-lit-bulb { visibility:visible }
+.footage.room.warm.night-lamp .scene-lit-bulb { opacity:.17 }
+.footage.room.warm.night-lamp > svg { filter:brightness(1.025) }
+.room.passing .passing-light { visibility:visible }
+.footage.room.flash .scene-reflection { opacity:.13 }
+.footage .city-sign .neon { fill:#995870 }
+.footage.lit .city-sign .neon { fill:#fff4e5; filter:drop-shadow(0 0 5px #ff86ae) }
+.footage .reflected-clock,.footage .wall-clock { font-variant-numeric:tabular-nums; text-shadow:0 0 4px #ff862997 }
+.footage .feed-time,.footage .caption { background:#070f1bba; color:#fff; text-shadow:0 1px 2px #0e1522; border-radius:4px; font-variant-numeric:tabular-nums }
+.footage .feed-time { font-size:clamp(10px,3vw,12px);letter-spacing:.03em }
+.footage .caption { font-size:clamp(12px,3.5vw,14px); }

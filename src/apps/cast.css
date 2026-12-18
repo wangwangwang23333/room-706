@@ -1,0 +1,47 @@
+/* The shell keeps the same clock node as it moves between apps. */
+#cast-indicator{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  position:relative;isolation:isolate;height:100%;padding-inline:7px;
+  margin-left:-7px;min-width:64px;line-height:1;color:white;
+  font-size:13px;letter-spacing:-.015em;font-weight:650;
+  font-variant-numeric:tabular-nums;touch-action:none;
+}
+#cast-indicator::before{
+  content:"";position:absolute;inset:50% 0 auto;transform:translateY(-50%);
+  z-index:-1;height:21px;border-radius:20px;background:#ec343e;
+}
+.cast-ring{display:block;width:13px;height:13px;flex:none}
+#phone[data-page=lock] #cast-indicator{
+  color:inherit;min-width:0;padding-inline:5px;margin-left:-5px;
+  gap:6px;font-size:inherit;letter-spacing:0;flex-direction:row-reverse;
+}
+#phone[data-page=lock] #cast-indicator::before{display:none}
+#phone[data-page=lock] #cast-indicator .cast-ring{
+  width:15px;height:15px;color:#ff515a;filter:drop-shadow(0 1px 1px #05122670);
+}
+#drawer .cast-info{
+  font-variant-numeric:tabular-nums;line-height:1.35;
+  color:#16171b;background:#f2f2f7;border-radius:16px;padding-inline:15px;
+}
+.cast-recipient,.cast-record{
+  display:flex;align-items:center;gap:10px;min-height:45px;
+}
+.cast-recipient{padding-block:14px}
+.cast-recipient .cast-ring{width:28px;height:28px;color:#e8303a;margin-right:2px}
+.cast-recipient b{font-size:16px;font-weight:600}
+.cast-recipient small{display:block;color:#66666f;font-size:13px;margin-top:2px}
+.cast-recipient span{margin-left:auto;color:#c42a32;font-size:14px}
+.cast-ended .cast-recipient :is(span,.cast-ring){color:#66666f}
+.cast-record{
+  justify-content:space-between;border-top:1px solid #14142117;
+  font-size:14px;color:#62626b;
+}
+.cast-record time{color:#25252b;font-weight:500}
+#cast-stop{
+  min-height:48px;background:#fff0f0;border-radius:14px;color:#cc212b;
+  font-size:17px;font-weight:550;
+}
+@media(max-height:680px) and (max-width:549.98px){
+  #cast-indicator::before{height:19px}
+  #cast-indicator{font-size:12.5px}
+}

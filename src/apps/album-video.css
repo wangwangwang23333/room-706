@@ -1,0 +1,19 @@
+#phone:is([data-page=album-video],[data-page=archive],[data-page=still]) :is(#status,#nav,#home,.page){color:#fff;background:#0a0a0b;border:none}
+.album-movie{min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 12px;font-variant-numeric:tabular-nums}
+.album-movie header{font-weight:500;padding:3px 0 12px;font-size:15px}
+.album-movie header small{display:block;color:#b3b4be;font-size:12px;margin-top:3px}
+.album-frame{width:100%;margin-block:auto}
+.album-frame .room{cursor:pointer;border-radius:0;margin:0}
+.movie-controls{width:100%;padding:15px 21px 0}
+.movie-progress,.movie-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.movie-progress{font-size:12px;font-weight:600;color:#dbdde3}
+.movie-progress input{flex:1;min-width:0;height:40px;accent-color:white}
+.movie-row button{width:50px;height:48px;display:grid;place-items:center;font-size:22px}
+.movie-row [data-movie=play] svg{fill:white}
+#phone:is([data-page=album-video],[data-page=archive]) #drawer{color:var(--ink)}
+.library-grid button>span:not(:empty){background:#070b1594;padding:0 4px;border-radius:4px}
+.saved-frame{width:100%;overflow:hidden;cursor:zoom-in}
+.saved-frame.zoomed{cursor:zoom-out}
+.saved-frame.zoomed>*{transform:scale(2.3)}
+.saved-frame .room svg{max-height:none}
+.library-grid [data-photo^=crop-]>svg{transform:none}

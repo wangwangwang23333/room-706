@@ -1,0 +1,56 @@
+body{background:#101726;position:relative}
+@media(min-width:550px){
+#phone{box-shadow:0 0 0 6px #070c12,0 0 0 7px #425568,0 25px 85px #05091096}}
+#nav{justify-content:center;gap:0;padding:0 8px}
+#nav strong{text-align:center;font-size:17px}
+#nav button,#nav .nav-end{width:40px}
+#nav button:first-child{text-align:left;padding-left:3px}
+#phone[data-page=codez] #nav{background:#faf9ff}
+#drawer{color:var(--ink)}
+#drawer a{color:var(--accent)}
+[data-page=photos] .page,[data-page=review] .page{background:#fff}
+.library{padding:15px 6px 30px}
+.library h2,.library h3{padding:2px 12px 14px}
+.library h2{font-size:28px}
+.library-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.library-grid button{background:#071727;aspect-ratio:1;position:relative;overflow:hidden}
+.library-grid button>.footage,.library-grid img,.library-grid svg,.library-grid button>svg{width:100%;height:100%;border-radius:0;object-fit:cover}
+.library-grid button>svg,.library-grid .footage>svg{position:absolute;inset:0;transform:scale(1.5)}
+.library-grid button>span{position:absolute;bottom:4px;right:6px;color:white;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px black;font-size:12px}
+.library p{padding:15px 0 26px;color:var(--muted);text-align:center;font-size:13px}
+.single-photo{background:#111;color:white;min-height:100%;display:grid;place-content:center;text-align:center;gap:22px}
+.single-photo img,.single-photo svg{display:block;width:100%;max-height:60dvh}
+.single-photo .footage{border-radius:0}
+[data-page=camera] .page{--accent:#1774d4;background:#f5f7fa}
+[data-page=camera] .room{margin:0 -16px;border-radius:0}
+[data-page=camera] .tabs button[aria-pressed=true]{color:#0b63c7}
+[data-page=camera] .time-picker select{background:#eaf3ff}
+[data-page=camera] .tabs{background:#e9eef2}
+[data-page=camera] .card{border-radius:12px}
+.device-note{font-size:12px;color:#8895a4;text-align:center}
+#mic{border-radius:32px}
+.directory{min-height:100%;background:#f5f3f2}
+.directory header{color:#f7e6df;padding:30px 19px 24px;background:radial-gradient(ellipse at top right,#954861,transparent 80%),#2d1a2b}
+.directory header h2{font-size:25px;margin:6px 0 18px}
+.directory form{display:flex;background:#fff;border-radius:8px;overflow:hidden;margin-bottom:10px}
+.directory input{font-size:16px;color:var(--ink);padding:12px;min-width:0;flex:1;border:none}
+.directory form button{padding:0 17px;color:#99204a;font-weight:600}
+.directory #results{display:grid;gap:10px;padding:18px}
+.ticket-stub{font-size:16px;display:grid;place-items:center;background:#f9eaea;color:#854058;font-style:normal;border-radius:7px;width:38px;height:48px}
+[data-page=ticket] .page,[data-page=receipt] .page{background:#f5f3f2;--accent:#8b3b53}
+.venue-card{overflow:hidden;position:relative;border-radius:12px;background:linear-gradient(90deg,#1a1425e6,#37203899),url(../assets/traffic.svg) no-repeat 50% 39%/cover;padding:23px}
+.venue-card h2{font-family:'Songti SC',serif;font-size:23px}
+.venue-card b{font-weight:500}
+.bad-review{width:100%}
+.bad-review .viewer{width:53%;border-radius:5px}
+#phone .action[disabled]{color:var(--muted)}
+@media(max-height:680px){[data-page=camera] .room{margin-inline:-12px}}
+
+/* Photo controls sit outside the frame and never point at a feature in it. */
+.still-zoom{touch-action:none;-webkit-touch-callout:none}
+.still-zoom.enlarged{cursor:grab}
+.still-zoom.enlarged:active{cursor:grabbing}
+.still-zoom.enlarged :is(.feed-time,.caption){visibility:hidden}
+.still-controls{display:flex;justify-self:center;align-items:center;border-radius:24px;background:#28282a}
+.still-controls button{min-width:46px;height:44px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.single-photo .still-controls svg{width:20px}

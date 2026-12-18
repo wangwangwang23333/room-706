@@ -1,0 +1,46 @@
+.message-banner{touch-action:none;position:absolute;z-index:102;left:10px;right:10px;top:calc(35px + env(safe-area-inset-top));border-radius:20px;background:#f5f5f8f5;color:#14151b;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 24px #07142b33;text-align:left;backdrop-filter:blur(20px)}
+/* Keep the album's two edge actions reachable throughout a conversation. */
+#phone[data-page=still] .message-banner{left:46px;right:50px;gap:7px;padding:7px 10px;top:calc(31px + env(safe-area-inset-top));border-radius:15px}
+#phone[data-page=still] .message-banner>.app-icon{width:27px;height:27px;border-radius:8px}
+#phone[data-page=still] .message-banner time{display:none}
+#phone[data-page=still] .message-banner :is(small,b){font-size:12px}
+#phone:has(#property-incoming) .message-banner{top:calc(115px + env(safe-area-inset-top))}
+.message-banner>.app-icon{width:39px;height:39px;border-radius:10px;flex:none}
+.message-banner span{min-width:0}
+.message-banner :is(small,b){display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
+.message-banner time{align-self:flex-start;font-size:12px;color:#676773;flex:none;margin-left:auto}
+@media(prefers-reduced-motion:no-preference){.message-banner{animation:notify .18s ease-out}}
+#home,#status{touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#home:active span{transform:translateY(-2px);opacity:.65}
+#status{padding-inline:25px;font-size:14px}
+#nav button{min-height:44px}
+#switcher{position:absolute;inset:0;z-index:108;display:grid;align-items:center;overflow:hidden;background:#0a142aa6;backdrop-filter:blur(23px) saturate(1.5);color:white}
+#phone[data-switching] #home{z-index:109;background:none;color:#fff}
+#switcher>p{text-align:center;font-size:16px}
+.switch-strip{height:83%;padding:0 16%;display:flex;min-width:0;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.switch-card{flex:none;width:100%;scroll-snap-align:center;position:relative;display:flex;flex-direction:column;padding:10px 0 23px;min-height:0}
+.switch-card>button{position:absolute;inset:0;width:100%;border-radius:26px}
+.switch-title{display:flex;align-items:center;gap:9px;margin:0 0 10px 8px;font-size:16px;font-weight:600}
+.switch-title .app-icon{width:32px;height:32px;border-radius:8px}
+.switch-window{display:flex;align-items:center;flex-direction:column;height:100%;overflow:hidden;border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:0 4px 18px #030a2144}
+.switch-window>strong{background:white;display:block;width:100%;font-size:13px;text-align:center;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.switch-window>.app-icon{margin:auto;width:64px;height:64px}
+.switch-window .page{align-self:flex-start;pointer-events:none;user-select:none}
+@media(min-width:550px){
+  #status{height:40px;padding-inline:27px}
+  #status::after{content:"";position:absolute;width:85px;height:22px;top:8px;left:50%;transform:translateX(-50%);background:radial-gradient(circle at calc(100% - 11px) 50%,#182236 1px,#101621 3px,transparent 4px),#05060a;border-radius:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #phone[data-transition=push] #screen>.page{animation:page-in .18s ease-out}
+  #phone[data-transition=back] #screen>.page{animation:page-back .16s ease-out}
+  #phone[data-transition=launch] #screen>.page,#switcher .switch-strip{animation:app-in .22s ease-out}
+  #phone[data-transition=drop] #screen>.page{animation:notify .22s ease-out}
+  #phone:is([data-transition=unlock],[data-transition=home]) #screen>.page{animation:desktop-in .19s ease-out}
+  #drawer[open]{animation:action-drawer .2s ease-out}
+  @keyframes page-in{from{opacity:.5;transform:translateX(14%)}}
+  @keyframes page-back{from{opacity:.65;transform:translateX(-8%)}}
+  @keyframes app-in{from{opacity:.25;transform:scale(.94)}}
+  @keyframes notify{from{opacity:.3;transform:translateY(-21%)}}
+  @keyframes desktop-in{from{opacity:.65;transform:scale(1.04)}}
+  @keyframes action-drawer{from{transform:translateY(28%);opacity:.5}}
+}

@@ -1,0 +1,63 @@
+.house{background:#f1f0ed;line-height:1.55;min-height:100%;font-size:15px}
+.housebill{color:#faedd5;background:#271f2d radial-gradient(ellipse at top right,#7f443d,transparent 72%);border-radius:16px;padding:18px}
+.housebill h2{font:600 23px/1.6 'Songti SC',serif;letter-spacing:.06em;margin:2px 0 6px}
+.housebill small{color:#f7ce9d;font-variant-numeric:tabular-nums}
+.housebill>p{font-size:14px;color:#fce7d1}
+.housebill hr{border:0;border-top:1px dashed #f5deb355;margin:14px 0}
+.housebill>div{font-size:14px;margin-top:7px}
+.housebill>div span{flex:1}
+.room-talk{padding:3px 10px;line-height:1.6}
+.room-talk header small{color:#7b5147}
+.room-talk header small:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;vertical-align:2px;background:#b6373e;margin-right:5px}
+.room-talk p{margin-top:8px;overflow-wrap:anywhere}
+.audience-log b{font-weight:550;color:#805544;margin-right:9px}
+.mirrored:empty{display:none}
+.tenant .mirrored:not(:empty){font-size:14px;border-left:3px solid #b37c5c;background:#f8f2ed;overflow-wrap:anywhere;padding:10px 14px;border-radius:12px;border-bottom-left-radius:2px;animation:reply-in .23s ease-out}
+.tenant textarea{font-size:16px;border:0;border-radius:8px;background:#f6f6f5;padding:10px 12px;line-height:1.5;resize:vertical;min-height:65px}
+.tenant textarea+small{margin-top:-9px;color:#7b8186}
+.tenant .proof-pair .item{padding:9px 6px;gap:5px;border:1px solid #ebeeeb;font-size:13px;border-radius:10px}
+.tenant .proof-pair svg{width:16px}
+.tenant .proof-pair .item>svg:last-child{display:none}
+#statement,#preview-text{white-space:pre-line;overflow-wrap:anywhere}
+
+#comparison-result:empty{display:none}
+#comparison-result p,#pair-link p,.review-note{font-size:14px;color:#374b58;line-height:1.6}
+.pose-in-house,.scene-ticket{display:none}
+.room:is(.house-lit,.house-spill,.house-dim) .pose-in-house{display:inline}
+.room:is(.house-lit,.house-spill,.house-dim) .pose-for-photo{display:none}
+.room:is(.house-lit,.house-spill,.house-dim) .scene-jacket{filter:saturate(.52)}
+#light-log .row{font-size:14px}
+#light-log select{font:inherit;font-size:14px;color:#165a91;border:0;border-radius:8px;background:#eef4f9;padding:8px}
+#light-log time{font-variant-numeric:tabular-nums}
+.room.house-lit .scene-ticket{display:block}
+.room.house-lit .hands.seated,.room.house-dim .hands{display:none}
+.room.house-lit .scene-reflection{opacity:.05}
+.room.house-dim .witness{opacity:.085;visibility:visible}
+.room.house-lit .witness{visibility:visible;animation:eyes-adjust 1.3s ease-out}
+.room.house-lit .hands{transform-box:fill-box;transform-origin:bottom;animation:lift-ticket .75s ease-out both}
+.room.house-lit .scene-seat:nth-child(2n) .hands{animation-delay:.42s}
+.room.house-lit .scene-seat:nth-child(3n) .hands{animation-delay:.9s}
+.room.house-lit .scene-seat:nth-child(-n+6) .hands{animation-delay:1.4s}
+@keyframes lift-ticket{from{opacity:0;rotate:27deg;translate:0 28px}to{opacity:1;rotate:0deg;translate:0}}
+@keyframes eyes-adjust{from{opacity:.1}to{opacity:1}}
+@keyframes reply-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.room.house-lit :is(.witness,.hands),.room-talk .mirrored{animation:none!important}}
+
+
+.room.house-spill .witness{visibility:visible;opacity:.76}
+.room.house-spill .scene-reflection{opacity:.18}
+.room.house-spill .hands{display:none}
+.room.house-dim .witness{opacity:.09}
+.seat-whisper{margin:8px 17px 14px;font-size:14px;line-height:1.7}
+.program-copy{background:#162326;color:#f6eee2;padding:16px 18px;border-radius:14px}
+.program-copy small{color:#bfcbca;font-size:12px}
+.program-copy p{font:16px/1.8 'Songti SC',serif;color:#f8d6a9;letter-spacing:.12em;margin-top:15px}
+.program-copy blockquote{font:17px/1.65 'Songti SC',serif;overflow-wrap:anywhere;white-space:pre-line;margin:7px 0 16px}
+.program-copy button{color:#eee;display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 0 0;border-top:1px solid #ffffff22;margin-top:10px;font-size:14px}
+.permit{line-height:1.55}
+.im-log .curtain-call{border-radius:15px;padding:20px;margin:22px 2px 10px;background:#19272f;color:#f2f1ec;line-height:1.7;font-size:15px}
+.im-log .curtain-call p{margin:14px 0}
+.im-log .curtain-call b{color:#ffe5bc;font:600 18px/1.6 'Songti SC',serif}
+.im-log .curtain-call small{font-size:12px;letter-spacing:.07em;color:#b9cfea}
+.im-log .curtain-call hr{border:none;border-top:1px solid #ffffff24}
+.im-log .curtain-call .action{color:#b9cfea;font-size:14px;margin-top:8px}

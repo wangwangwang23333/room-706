@@ -1,0 +1,56 @@
+#cab,#cab>*{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+#cab{background:#071421;isolation:isolate}
+#cab[role=button]{pointer-events:auto;cursor:zoom-in;touch-action:manipulation;user-select:none}
+#cab[aria-pressed=true]{cursor:zoom-out}
+#cab:focus-visible{outline:2px solid #a0deff;outline-offset:-3px}
+#cab::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 78% 68% at 50% 43%,#06112402 24%,#05091764 84%,#020410df)}
+#cab .cab-seat{filter:drop-shadow(0 4px 13px #0c1626ab)}
+/* The prologue is a view from the back seat. The handset enters only on wake. */
+#phone[data-page="intro"]{background:none;width:100%;height:100%;border-radius:0;box-shadow:none;color:#fff}
+#phone[data-page="intro"] .intro{background:linear-gradient(#02091465,transparent 31%,transparent 50%,#020918b5 79%,#030815eb)}
+#phone:is([data-page="home"],[data-page="lock"]){
+  color:#fff;
+  background:#152540 url(../assets/wallpaper.svg) center/cover no-repeat;
+}
+/* In portrait, frame the rear-view mirror, traffic and top of the dashboard
+   in the strip above the handset. Keep the full-screen shot for the prologue. */
+@media(max-width:549.98px){
+  body{--cab-gap:11.7dvh}
+  #cab[aria-pressed=false]{
+    height:calc(var(--cab-gap) * 2.32);
+    top:calc(var(--cab-gap) * -.48);
+  }
+  #phone:not([data-page=intro]){
+    align-self:end;
+    height:calc(100% - var(--cab-gap));
+    border-radius:25px 25px 0 0;
+    box-shadow:0 0 0 4px #070d14,0 0 0 5px #4b5664,0 -6px 16px #02081366;
+  }
+}
+#cab[aria-pressed=true] ~ #phone{pointer-events:none}
+#phone[data-lowered]{translate:0 calc(100% - 56px)}
+@media(max-width:549.98px) and (prefers-reduced-motion:no-preference){
+  /* Keep the car behind the handset as it rises. Only reframe once the
+     phone covers the lower part, without resizing the canvases per frame. */
+  #cab[aria-pressed=false]{animation:reframe-cab .32s cubic-bezier(.22,.78,.22,1)}
+  #cab[aria-pressed=true]{animation:reframe-cab .36s cubic-bezier(.46,0,.78,.22) reverse}
+  @keyframes reframe-cab{
+    from{height:100%;top:0;transform:translateY(0)}
+    to{height:100%;top:0;transform:translateY(-43%)}
+  }
+}
+@media (min-width:550px){
+  #phone[data-page="intro"] .intro{padding:5vh max(6%,calc(50% - 510px)) 5vh}
+  .intro :is(.narration,footer){align-self:center;width:min(100%,590px)}
+  .intro .narration{min-height:110px}
+  .intro .voice p:first-child{font-size:24px}
+  .intro .voice p+p{font-size:18px}
+  #cab .cab-road{filter:blur(.7px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #phone:not([data-page=intro]){transition:translate .4s cubic-bezier(.22,.78,.22,1)}
+ .cab-charm{animation:sway 5.1s ease-in-out infinite alternate}
+ @keyframes sway{0%,100%{transform:rotate(-1.4deg)}35%{transform:rotate(2deg)}70%{transform:rotate(-.1deg)}}
+ #phone[data-transition="wake"]{animation:lift-phone .42s cubic-bezier(.18,.81,.25,1)}
+ @keyframes lift-phone{from{transform:translateY(64vh) rotate(-3deg)}to{transform:none}}
+}

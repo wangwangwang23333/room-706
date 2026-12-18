@@ -1,0 +1,27 @@
+const shapes={
+  sound:'M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8M19 5q7 7 0 14',
+  muted:'M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6',
+  search:'M18 10a8 8 0 11-16 0 8 8 0 1116 0M16 16l6 6',
+  clip:'M20 11l-9 9C4 26-3 17 3 11l9-9a5 5 0 017 7l-9 9a3 3 0 01-4-4l9-9',
+  more:'M4 12h.3M12 12h.3M20 12h.3',
+  'chevron-left':'M15 18l-6-6 6-6','chevron-right':'M9 6l6 6-6 6',
+  x:'M6 6l12 12M6 18L18 6',plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+  undo:'M9 5L3 11l6 6M3 11h11a6 6 0 010 12',
+  camera:'M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 11-8 0 4 4 0 118 0',
+  video:'M2 6h13v12H2z M15 10l7-4v12l-7-4',
+  car:'M3 18V11L6 5H18L21 11V18H3 M3 11H21 M7 15H8M16 15H17 M5 19V20M19 19V20',
+  chat:'M4 18a9 9 0 116 3l-7 1z M8 11h.1M12 11h.1M16 11h.1',
+  form:'M7 3h13v18H4V3h3M8 8h8M8 12h8M8 16h4',
+  image:'M3 3h18v18H3z M3 17l6-5 4 3 4-4 4 4 M10 8a2 2 0 11-4 0 2 2 0 114 0',
+  archive:'M3 7h18v14H3z M2 3h20v4H2z M9 11h6',
+  mic:'M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4M9 22h6',
+  spark:'M10 2Q10 11 2 12Q10 13 10 22Q11 13 19 12Q11 11 10 2 M19 2V8 M16 5H22',
+  grid:'M3 3h18v18H3z M3 9h18M3 15h18M10 3v18',
+  share:'M12 15V2M7 7l5-5 5 5M5 10H3v11h18V10h-2',
+  play:'M6 3l14 9-14 9z',pause:'M8 4v16M16 4v16',
+  ticket:'M2 5h20v5a2 2 0 000 4v5H2v-5a2 2 0 000-4z M15 7v2m0 3v1m0 3v1',
+  'help-circle':'M22 12a10 10 0 11-20 0 10 10 0 1120 0M9 9a3 3 0 116 0c0 3-3 2-3 5m0 3v.1',
+  check:'M4 12l5 5L20 6',lock:'M5 10h14v11H5zM8 10V7a4 4 0 018 0v3',
+  download:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5'
+};
+export const icon=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${shapes[name] || shapes.spark}"/></svg>`;
